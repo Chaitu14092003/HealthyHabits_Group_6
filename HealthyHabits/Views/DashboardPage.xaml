@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HealthyHabits.ViewModels"
+             x:Class="HealthyHabits.Views.DashboardPage"
+             Title="Dashboard">
+
+    <StackLayout Padding="20" Spacing="15">
+        <Label Text="Today's Habits" FontAttributes="Bold" FontSize="20" />
+
+        <CollectionView ItemsSource="{Binding ActiveHabits}" HeightRequest="300">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="10" ColumnDefinitions="*,Auto">
+                        <StackLayout>
+                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                            <Label Text="{Binding Frequency}" FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Label Text="{Binding Streak, StringFormat='Streak: {0}'}" VerticalOptions="Center" TextColor="Green" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto">
+            <Frame BackgroundColor="#f0f0f0" CornerRadius="8" Padding="10" Margin="5">
+                <StackLayout>
+                    <Label Text="Top Streak" FontAttributes="Bold" />
+                    <Label Text="{Binding TopStreak}" FontSize="24" />
+                </StackLayout>
+            </Frame>
+            <Frame BackgroundColor="#f0f0f0" CornerRadius="8" Padding="10" Margin="5">
+                <StackLayout>
+                    <Label Text="Completion Rate" FontAttributes="Bold" />
+                    <Label Text="{Binding CompletionRate, StringFormat='{}{0:N0}%'}" FontSize="24" />
+                </StackLayout>
+            </Frame>
+        </Grid>
+
+        <Button Text="Go to Habits" Command="{Binding GoToHabitsCommand}" BackgroundColor="#512BD4" TextColor="White" />
+        <Button Text="Daily Check-In" Command="{Binding GoToCheckInCommand}" BackgroundColor="#1E88E5" TextColor="White" />
+
+        <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" />
+    </StackLayout>
+</ContentPage>

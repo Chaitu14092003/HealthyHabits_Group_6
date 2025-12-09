@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HealthyHabits.ViewModels"
+             x:Class="HealthyHabits.Views.HabitListPage"
+             Title="{Binding Title}">
+
+    <StackLayout>
+        <CollectionView ItemsSource="{Binding Habits}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems Mode="Reveal">
+                                <SwipeItem Text="Edit" 
+                                          Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HabitListViewModel}}, Path=EditHabitCommand}"
+                                          CommandParameter="{Binding .}"
+                                          BackgroundColor="Orange" />
+                                <SwipeItem Text="Delete" 
+                                          Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HabitListViewModel}}, Path=DeleteHabitCommand}"
+                                          CommandParameter="{Binding .}"
+                                          BackgroundColor="Red" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Grid Padding="15" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+                            <Label Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontAttributes="Bold" FontSize="16" />
+                            <Label Grid.Row="1" Grid.Column="0" Text="{Binding Description}" FontSize="14" TextColor="Gray" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="{Binding Frequency}" FontSize="12" TextColor="Blue" />
+                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding Streak, StringFormat='Streak: {0}'}" FontSize="12" TextColor="Green" />
+                        </Grid>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Add Habit" 
+                Command="{Binding AddHabitCommand}" 
+                BackgroundColor="#512BD4" 
+                TextColor="White"
+                Margin="20"
+                HeightRequest="50" />
+        
+        <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" />
+    </StackLayout>
+</ContentPage>

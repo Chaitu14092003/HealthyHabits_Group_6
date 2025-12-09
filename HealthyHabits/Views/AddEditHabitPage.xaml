@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HealthyHabits.Views.AddEditHabitPage"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="15">
+            <Label Text="Habit Name" FontAttributes="Bold" />
+            <Entry Placeholder="Enter habit name" Text="{Binding Name}" />
+            
+            <Label Text="Description" FontAttributes="Bold" />
+            <Editor Placeholder="Enter description (optional)" HeightRequest="100" Text="{Binding Description}" />
+            
+            <Label Text="Frequency" FontAttributes="Bold" />
+            <Entry Placeholder="e.g., Daily, Weekly, etc." Text="{Binding Frequency}" />
+            
+            <Button Text="Save Habit" 
+                    Command="{Binding SaveCommand}" 
+                    BackgroundColor="#512BD4" 
+                    TextColor="White"
+                    HeightRequest="50"
+                    Margin="0,20,0,0" />
+                    
+            <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
